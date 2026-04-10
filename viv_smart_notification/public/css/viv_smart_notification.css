@@ -1,0 +1,159 @@
+/* viv_smart_notification.css */
+
+.vsn-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999;
+}
+
+.vsn-modal {
+    position: relative;
+    background: #ffffff;
+    width: 450px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    padding: 60px 40px 40px;
+    font-family: "Inter", "Roboto", sans-serif;
+    animation: vsn-slide-up 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+@keyframes vsn-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* The Close Button */
+.vsn-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+    background: #d6d6d6;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.vsn-close:hover {
+    background: #c0c0c0;
+}
+
+/* The bump/bell area */
+.vsn-bump {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 140px;
+    background: #fdfaf3;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    z-index: 10;
+}
+
+/* To form the wave we can add a pseudo element that hides the gap, but keeping it as a circle overlapping is decent. 
+   For a more seamless look, let's use a subtle background matching the overarching modal */
+.vsn-modal-mask {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 60px;
+    background: #fff;
+    border-radius: 80px 80px 0 0;
+    z-index: 5;
+}
+
+.vsn-bell-wrapper {
+    position: relative;
+    font-size: 60px;
+    line-height: 1;
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.vsn-bell {
+    font-size: 80px;
+    filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+.vsn-badge {
+    position: absolute;
+    top: -5px;
+    right: 5px;
+    background: #ff5c20;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    border: 3px solid #fdfaf3;
+}
+
+/* Content Area */
+.vsn-title {
+    margin: 40px 0 15px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #2c2b2b;
+}
+
+.vsn-text {
+    font-size: 15px;
+    color: #8c8c8c;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.vsn-btn {
+    background: #ff5c20;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 16px 36px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(255, 92, 32, 0.3);
+    transition: all 0.2s;
+    width: 100%;
+}
+
+.vsn-btn:hover {
+    background: #f04e13;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 20px rgba(255, 92, 32, 0.4);
+}
