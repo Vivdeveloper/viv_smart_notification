@@ -24,8 +24,7 @@ app_license = "mit"
 # Includes in <head>
 # ------------------
 
-# include js, css files in header of desk.html
-app_include_css = "/assets/viv_smart_notification/css/viv_smart_notification.css"
+# include js files in header of desk.html
 app_include_js = "/assets/viv_smart_notification/js/viv_smart_notification.js"
 
 
